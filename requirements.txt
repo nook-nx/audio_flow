@@ -1,0 +1,17 @@
+# AudioFlow V1 依赖：FastAPI/SSE、音频读写、响度与频谱探针。
+# Python 3.11+（开发机为 3.13）。
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+librosa>=0.10
+requests>=2.31
+
+# 真实 ASR 探针（可选）。缺它时对应维度记「未测」，
+# 不会拿模拟值冒充真实测量。
+# faster-whisper>=1.0
+
+# 音乐引擎不走 pip：ACE-Step 权重与推理脚本在 engine/ 下，
+# 由 AceEngine 探测；起不来时显式报缺什么。

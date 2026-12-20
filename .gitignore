@@ -1,0 +1,42 @@
+# ---------- 密钥与本地配置（绝不入库） ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+venv_*/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- 前端 ----------
+node_modules/
+desktop/dist/
+*.tsbuildinfo
+
+# ---------- 运行时数据与创作素材（本地生成，不入库） ----------
+data/
+video/
+*.log
+
+# ---------- 模型权重与引擎缓存（获取方式见 README「模型下载」） ----------
+models/
+engine/checkpoints/
+engine/.cache/
+engine/logs/
+engine/venv_xpu/
+tools/rvc/base/
+tools/rvc/runtime/base_model/
+tools/rvc/audition/
+tools/soulx_singer/pretrained_models/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.th

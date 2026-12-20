@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "active_profile": "sft-4b-bf16",
+  "profiles": {
+    "sft-4b-bf16": {
+      "description": "XL SFT BF16 + 4B LM；50 步 / guidance 6.0 / shift 3.0 / cover 0.7，2026-11-29 试听后固定，不再作为可调参数。",
+      "render": {
+        "steps": 50,
+        "guidance": 6.0,
+        "shift": 3.0,
+        "use_adg": false,
+        "cover_strength": 0.7,
+        "cover_noise_strength": 0.0
+      },
+      "codes": {
+        "temperature": 0.85,
+        "lm_model": "acestep-5Hz-lm-4B"
+      },
+      "peak_memory_gb": 15,
+      "download": {
+        "max_workers": 4,
+        "retries": 3,
+        "note": "FP32 源约 18.6GiB，转换后 BF16 约 9.3GiB。"
+      },
+      "loading": {
+        "mode": "split",
+        "order": [
+          "lm",
+          "dit"
+        ],
+        "note": "16.5GiB 的卡装不下 4B LM(7.9G) 与 XL SFT(9.3G) 同时驻留：codes 阶段 LM 独占 XPU，渲染阶段 DiT 独占 XPU，两者不同时加载。"
+      },
+      "lm": {
+        "role": "lm",
+        "repo": "ACE-Step/acestep-5Hz-lm-4B",
+        "checkpoint": "acestep-5Hz-lm-4B",
+        "dtype": "bfloat16",
+        "min_bytes": 7000000000
+      },
+      "dit": {
+        "role": "dit",
+        "repo": "ACE-Step/acestep-v15-xl-sft",
+        "checkpoint": "acestep-v15-xl-sft-bf16",
+        "source_checkpoint": "acestep-v15-xl-sft",
+        "dtype": "bfloat16",
+        "min_bytes": 9000000000,
+        "note": "下载 FP32 源后转 BF16；50 步 CFG 模型。"
+      },
+      "runtime": {
+        "ACESTEP_CONFIG_PATH": "acestep-v15-xl-sft-bf16",
+        "ACESTEP_LM_MODEL_PATH": "acestep-5Hz-lm-4B",
+        "ACESTEP_INIT_LLM": "false",
+        "ACESTEP_ALLOW_4B_LM": "true",
+        "ACESTEP_LM_DEVICE": "xpu",
+        "ACESTEP_LM_DTYPE": "bfloat16",
+        "ACESTEP_OFFLOAD_TO_CPU": "false",
+        "ACESTEP_LM_OFFLOAD_TO_CPU": "false",
+        "ACESTEP_OFFLOAD_DIT_TO_CPU": "false"
+      }
+    }
+  }
+}

@@ -1,0 +1,300 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── 暖光录音棚：墨蓝黑打底，琥珀做主，玫红点缀 ────────────── */
+  :root,
+  html[data-theme='dark'] {
+    --background: 228 8% 7.5%;
+    --foreground: 40 12% 95%;
+    --card: 228 8% 11%;
+    --card-foreground: 40 12% 95%;
+    --primary: 32 94% 56%;
+    --primary-foreground: 28 46% 8%;
+    --secondary: 228 7% 15%;
+    --secondary-foreground: 40 10% 90%;
+    --destructive: 354 72% 56%;
+    --destructive-foreground: 0 0% 98%;
+    --muted: 228 7% 13%;
+    --muted-foreground: 228 6% 58%;
+    --accent: 32 94% 56%;
+    --accent-foreground: 28 46% 8%;
+    --border: 228 8% 16.5%;
+    --input: 228 8% 16.5%;
+    --ring: 32 94% 56%;
+    --volt: 32 94% 56%;
+    --magenta: 338 78% 62%;
+    --radius: 0px;
+    --glow-top: 28 70% 48%;
+    --glow-right: 338 72% 54%;
+    --glow-left: 228 40% 30%;
+    --glow-a: 0.07;
+    --glow-b: 0.05;
+    --glow-c: 0.05;
+    --bubble-user: linear-gradient(135deg, hsl(32 92% 52%), hsl(24 90% 46%) 55%, hsl(338 76% 56%));
+    /* 卡片面与阴影：三级表面档差，只用阴影分远近 */
+    --surface-card: 228 8% 12.5%;
+    --surface-2: 228 8% 10%;
+    --surface-3: 228 8% 15%;
+    --shadow-c: 228 18% 2%;
+    --hi: 0 0% 100%;
+  }
+
+  /* 亮色：浅米纸面 + 同款暖光，卡片靠阴影浮起 */
+  html[data-theme='light'] {
+    --background: 40 18% 96.5%;
+    --foreground: 230 14% 15%;
+    --card: 40 18% 99.5%;
+    --card-foreground: 230 14% 15%;
+    --primary: 32 92% 52%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 40 14% 90%;
+    --secondary-foreground: 230 12% 22%;
+    --destructive: 354 72% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --muted: 40 14% 92.5%;
+    --muted-foreground: 230 6% 42%;
+    --accent: 32 92% 52%;
+    --accent-foreground: 40 30% 98%;
+    --border: 40 12% 86%;
+    --input: 40 12% 86%;
+    --ring: 32 92% 52%;
+    --volt: 32 92% 52%;
+    --magenta: 338 76% 52%;
+    --radius: 0px;
+    --glow-top: 32 80% 60%;
+    --glow-right: 338 70% 60%;
+    --glow-left: 220 40% 55%;
+    --glow-a: 0.09;
+    --glow-b: 0.06;
+    --glow-c: 0.05;
+    --bubble-user: linear-gradient(135deg, hsl(32 92% 50%), hsl(24 90% 44%) 55%, hsl(338 76% 50%));
+    --surface-card: 40 18% 99.5%;
+    --surface-2: 40 14% 93.5%;
+    --surface-3: 40 18% 100%;
+    --shadow-c: 230 20% 18%;
+    --hi: 0 0% 100%;
+  }
+
+  /* 主色调：换一组色板就换整套强调色（琥珀 / 玫红 / 青蓝 / 紫罗兰 / 青柠） */
+  html[data-accent='amber'] { --volt: var(--theme-a); --magenta: var(--theme-b); --accent: var(--theme-a); --primary: var(--theme-a); --ring: var(--theme-a); }
+  html[data-accent='rose'] { --volt: var(--theme-a); --magenta: var(--theme-b); --accent: var(--theme-a); --primary: var(--theme-a); --ring: var(--theme-a); }
+  html[data-accent='cyan'] { --volt: var(--theme-a); --magenta: var(--theme-b); --accent: var(--theme-a); --primary: var(--theme-a); --ring: var(--theme-a); }
+  html[data-accent='violet'] { --volt: var(--theme-a); --magenta: var(--theme-b); --accent: var(--theme-a); --primary: var(--theme-a); --ring: var(--theme-a); }
+  html[data-accent='lime'] { --volt: var(--theme-a); --magenta: var(--theme-b); --accent: var(--theme-a); --primary: var(--theme-a); --ring: var(--theme-a); }
+
+  html[data-accent='amber'] { --theme-a: 32 94% 56%; --theme-b: 338 78% 62%; }
+  html[data-theme='light'][data-accent='amber'] { --theme-a: 32 92% 48%; --theme-b: 338 72% 48%; }
+  html[data-accent='rose'] { --theme-a: 338 78% 60%; --theme-b: 24 90% 54%; }
+  html[data-theme='light'][data-accent='rose'] { --theme-a: 338 70% 50%; --theme-b: 24 86% 44%; }
+  html[data-accent='cyan'] { --theme-a: 188 74% 52%; --theme-b: 258 70% 64%; }
+  html[data-theme='light'][data-accent='cyan'] { --theme-a: 188 70% 40%; --theme-b: 258 64% 52%; }
+  html[data-accent='violet'] { --theme-a: 262 74% 64%; --theme-b: 318 70% 58%; }
+  html[data-theme='light'][data-accent='violet'] { --theme-a: 262 66% 52%; --theme-b: 318 64% 46%; }
+  html[data-accent='lime'] { --theme-a: 84 68% 54%; --theme-b: 32 94% 56%; }
+  html[data-theme='light'][data-accent='lime'] { --theme-a: 84 60% 36%; --theme-b: 32 90% 46%; }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* 基准字号微缩一档，密而不挤 */
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased select-none;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+    /* 数字等宽：时长/LUFS/时间不跟着跳 */
+    font-feature-settings: 'tnum' 1, 'cv11' 1;
+    overflow: hidden;
+    /* 空间纵深：上方一盏暖灯，右下一点玫红余光，四周压暗 */
+    background-image:
+      radial-gradient(1000px 460px at 50% -6%, hsl(var(--glow-top) / var(--glow-a)), transparent 62%),
+      radial-gradient(760px 420px at 100% 112%, hsl(var(--glow-right) / var(--glow-b)), transparent 58%),
+      radial-gradient(720px 380px at 0% 108%, hsl(var(--glow-left) / var(--glow-c)), transparent 60%);
+    background-color: hsl(var(--background));
+  }
+
+  /* 极淡颗粒：给大块暗面一点材质，破塑料感（只朝暗，不加亮边） */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  html[data-theme='light'] body::after {
+    opacity: 0.02;
+  }
+
+  ::selection {
+    background: hsl(var(--volt) / 0.32);
+  }
+
+  /* 细滚动条：工作站里到处是列表 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.28);
+    border-radius: 0px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.45);
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 0px;
+    background: hsl(var(--secondary));
+    accent-color: hsl(var(--accent));
+  }
+  /* 无界：滑块不要原生白圆+高光，改成直角实色块 */
+  input[type='range']::-webkit-slider-runnable-track {
+    height: 4px;
+    border: 0;
+    border-radius: 0;
+    background: hsl(var(--secondary));
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border: 0;
+    border-radius: 0;
+    background: hsl(var(--accent));
+    box-shadow: none;
+  }
+}
+
+@layer utilities {
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* ── 无界设计：不要边框，靠色阶与阴影分层 ──────────────── */
+
+  /* 浮动卡片：实色底 + 一组「远景深影」，不再叠三层同向阴影。
+     静止的卡不位移——只有可点的卡才加 .lift。 */
+  .glass,
+  .card-float {
+    background: hsl(var(--surface-card));
+    box-shadow:
+      0 1px 2px hsl(var(--shadow-c) / 0.5),
+      0 24px 56px -32px hsl(var(--shadow-c) / 0.9);
+  }
+  .glass {
+    box-shadow:
+      0 1px 2px hsl(var(--shadow-c) / 0.5),
+      0 28px 64px -36px hsl(var(--shadow-c) / 0.95);
+  }
+
+  /* 可点的卡：悬停才上浮一档，只动 transform/shadow */
+  .lift {
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, background-color 0.16s ease-out;
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 2px 4px hsl(var(--shadow-c) / 0.45),
+      0 30px 64px -34px hsl(var(--shadow-c) / 0.95);
+  }
+
+  /* 图标容器：暗面 + 主色图标，替掉到处铺渐变 */
+  .tile {
+    background: hsl(var(--surface-3));
+    color: hsl(var(--accent));
+  }
+
+  /* 封面：暗面上一层极淡暖光，不再是整块橙色 */
+  .cover-soft {
+    background-color: hsl(var(--surface-3));
+    background-image:
+      radial-gradient(120% 96% at 16% 0%, hsl(var(--volt) / 0.16), transparent 62%),
+      radial-gradient(90% 80% at 100% 100%, hsl(var(--magenta) / 0.1), transparent 66%);
+  }
+
+  /* 气泡里再浮一层的内嵌卡片：歌词 / 附件 / 任务 / 思考步骤 */
+  .bubble-card {
+    background: hsl(var(--surface-2));
+    box-shadow:
+      0 1px 2px hsl(var(--shadow-c) / 0.55),
+      0 18px 40px -26px hsl(var(--shadow-c) / 0.85);
+  }
+  /* 用户在渐变气泡里的内嵌卡片：半透明白，浮在暖色上 */
+  .bubble-card-on-brand {
+    background: hsl(228 12% 11% / 0.22);
+    box-shadow: 0 2px 6px hsl(228 30% 3% / 0.25);
+  }
+
+  /* 深一档的底板，代替 border 分界 */
+  .surface-2 {
+    background: hsl(var(--surface-2));
+  }
+  .surface-3 {
+    background: hsl(var(--surface-3));
+  }
+
+  /* 从右缘翻开的那张页：重阴影浮在聊天之上 */
+  .fold-panel {
+    background: hsl(var(--surface-2));
+    box-shadow:
+      -32px 0 80px -36px hsl(var(--shadow-c) / 0.95),
+      0 1px 2px hsl(var(--shadow-c) / 0.5);
+  }
+
+  /* 选中：一层主色薄雾，不用描边 */
+  .tint {
+    background-color: hsl(var(--volt) / 0.1);
+  }
+
+  /* 主品牌渐变：只给身份（入口、头像标、用户气泡），不给按钮 */
+  .grad-brand {
+    background-image: linear-gradient(135deg, hsl(var(--volt)), hsl(24 92% 52%) 55%, hsl(var(--magenta)));
+  }
+
+  .grad-soft {
+    background-image: linear-gradient(135deg, hsl(var(--volt) / 0.16), hsl(var(--magenta) / 0.12));
+  }
+
+  .shadow-soft {
+    box-shadow:
+      0 1px 2px hsl(var(--shadow-c) / 0.5),
+      0 8px 24px -12px hsl(var(--shadow-c) / 0.65);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(120deg, hsl(var(--volt)), hsl(var(--magenta)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
